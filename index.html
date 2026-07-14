@@ -1,13 +1,138 @@
-cat > index.html <<'EOF'
 <!DOCTYPE html>
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>ayano | Portfolio</title>
-    </head>
-    <body>
-        <h1>Hello. Portfolio</h1>
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayano Sueoka | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ページ全体に舞う粒（JSで中身を生成） -->
+  <div id="particles"></div>
+
+  <nav>
+    <span class="logo">Ayano<span class="dot">.</span></span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal">Master's Student · NLP × Machine Learning</p>
+      <h1 class="reveal"><span id="typed"></span><span class="cursor">|</span></h1>
+      <p class="hero-sub reveal">曖昧な時間表現を、AIはどう理解するのか。<br>それを研究している大学院生です。</p>
+      <div class="hero-actions reveal">
+        <a href="#works" class="btn btn-fill">作品を見る</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <p class="section-label">About</p>
+    <h2>はじめまして 👋</h2>
+    <div class = "about-wrap">
+        <div class = "about-text">
+            <p class="lead">
+                <p>琉球大学大学院 知能情報プログラム 修士1年</p>
+                <p>自然言語処理と機械学習を軸に、LLM が「あした」「来週」のような曖昧な時間表現をどう解釈するかを研究しています。</p>
+                <p>NLP・Web 開発まで、新しい技術に幅広く挑戦中です。</p>
+            </p>
+        </div>
+        <div class = "about-photo">
+            <img src = "portfolio_image.jpeg" alt = "Ayano Sueoka" >
+        </div>
+    </div>
+    </section>
+
+  <section id="works">
+    <p class="section-label reveal">Works</p>
+    <h2 class="reveal">つくったもの</h2>
+    <div class="cards">
+      <article class="card card-1 reveal">
+        <span class="card-index">01</span>
+        <h3>時間表現の理解を大規模モデルで検証</h3>
+        <p>LLM が日本語の時間表現をどれだけ正確に扱えるかを、時間推論データセット JAMP をもとに検証中。先行研究より大きなモデルで再評価し、曖昧な時間表現の理解の限界を探っています。</p>
+        <a href="#" class="card-link">研究について<span class="arrow">→</span></a>
+      </article>
+      <article class="card card-2 reveal">
+        <span class="card-index">02</span>
+        <h3>引用論文 検索グラフアプリ</h3>
+        <p>論文どうしの引用関係をグラフで可視化し、関連研究をたどれる検索アプリを開発。既存ツールの存在に気づいたことをきっかけに、同じ技術を活かして自分の PC のフォルダ整理アプリへの応用を検討中。</p>
+        <a href="#" class="card-link">GitHubで見る<span class="arrow">→</span></a>
+      </article>
+      <article class="card card-3 reveal">
+        <span class="card-index">03</span>
+        <h3>このポートフォリオサイト</h3>
+        <p>HTML / CSS / JavaScript を一から手書きして制作。舞い上がる粒のアニメーションやスクロール演出も自作しました。GitHub Pages で公開しています。</p>
+        <a href="#" class="card-link">GitHubで見る<span class="arrow">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <p class="section-label">Skills</p>
+    <h2>できること</h2>
+    <ul class="skill-list">
+      <li>Python</li>
+      <li>NLP</li>
+      <li>Machine Learning</li>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Git</li>
+    </ul>
+  </section>
+
+  <footer id="contact" class="reveal">
+    <p class="section-label">Contact</p>
+    <h2>お気軽にどうぞ</h2>
+    <!-- <p class="lead">研究・開発・共同プロジェクトなど、いつでも歓迎です。</p> -->
+    <a href="https://github.com/ayano118" class="btn btn-fill">GitHub →</a>
+    <p class="copyright">© 2026 Ayano Sueoka</p>
+  </footer>
+
+  <script>
+    // ① 舞い上がる粒をたくさん生成
+    const palette = ["#ff6b6b","#ff9f43","#feca57","#1dd1a1","#54a0ff","#a55eea"];
+    const layer = document.getElementById("particles");
+    for (let k = 0; k < 34; k++) {
+      const s = document.createElement("span");
+      const size = 6 + Math.random() * 12;
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.background = palette[k % palette.length];
+      const dur = 9 + Math.random() * 10;
+      s.style.animationDuration = dur + "s";
+      s.style.animationDelay = -Math.random() * dur + "s";  // 最初から画面いっぱいに
+      layer.appendChild(s);
+    }
+
+    // ② タイピング
+    const text = "Hello, I'm Ayano.";
+    const target = document.getElementById("typed");
+    let i = 0;
+    (function typing() {
+      if (i < text.length) { target.textContent += text.charAt(i++); setTimeout(typing, 90); }
+    })();
+
+    // ③ スクロールで登場
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("show"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+
+</body>
 </html>
-EOF
