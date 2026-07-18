@@ -29,13 +29,13 @@
 
 ## ファイル構成
 
-​```
+```
 portfolio/
 ├── index.html            メインページ
 ├── style.css             スタイル・アニメーション
 ├── portfolio_image.jpeg  プロフィール写真
 └── README.md             このファイル
-​```
+```
 
 ## ローカルでの見方
 
