@@ -139,3 +139,29 @@ footer .lead { margin:0 auto 30px; }
   .about-wrap { justify-content:center; text-align:center; }
   .about-photo img { width:200px; height:200px; }
 }
+
+/* ===== Experience タイムライン ===== */
+.timeline { position:relative; margin-top:30px; }
+.timeline::before {
+  content:""; position:absolute; left:9px; top:8px; bottom:8px; width:2px;
+  background:linear-gradient(var(--c1), var(--c5), var(--c6));
+}
+.tl-item { position:relative; padding:0 0 34px 44px; }
+.tl-item:last-child { padding-bottom:0; }
+.tl-dot {
+  position:absolute; left:2px; top:5px;
+  width:16px; height:16px; border-radius:50%;
+  background:#fff; box-shadow:0 0 0 3px var(--c5);
+}
+.tl-item:nth-child(4n+1) .tl-dot { box-shadow:0 0 0 3px var(--c1); }
+.tl-item:nth-child(4n+2) .tl-dot { box-shadow:0 0 0 3px var(--c2); }
+.tl-item:nth-child(4n+3) .tl-dot { box-shadow:0 0 0 3px var(--c4); }
+.tl-item:nth-child(4n+4) .tl-dot { box-shadow:0 0 0 3px var(--c6); }
+.tl-year {
+  display:inline-block; font-family:"Poppins"; font-size:0.8rem; font-weight:600;
+  color:var(--muted); margin-bottom:6px;
+}
+.tl-item h3 { font-size:1.15rem; font-weight:600; margin-bottom:6px; }
+.tl-item p { color:#6a6e82; font-size:0.95rem; max-width:640px; }
+/* 日本語を自然な区切りで折り返す */
+p { word-break: auto-phrase; }
